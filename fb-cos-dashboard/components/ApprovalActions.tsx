@@ -47,19 +47,19 @@ export default function ApprovalActions({ entryId, onDone }: Props) {
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Rejection reason (optional)"
-          className="w-full text-xs border border-gray-200 rounded p-2 resize-none h-16 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full text-xs border border-gray-200 rounded-sm p-2 resize-none h-16 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
         />
         <div className="flex gap-2">
           <button
             onClick={reject}
             disabled={loading === 'reject'}
-            className="flex-1 text-xs bg-red-600 text-white rounded py-1.5 hover:bg-red-700 disabled:opacity-50"
+            className="flex-1 text-xs bg-red-600 text-white rounded-sm py-1.5 hover:bg-red-700 disabled:opacity-50"
           >
             {loading === 'reject' ? 'Saving...' : 'Confirm Reject'}
           </button>
           <button
             onClick={() => setRejecting(false)}
-            className="text-xs border border-gray-200 rounded px-3 py-1.5 hover:bg-gray-50"
+            className="text-xs border border-gray-200 rounded-sm px-3 py-1.5 hover:bg-gray-50"
           >
             Cancel
           </button>
@@ -73,21 +73,21 @@ export default function ApprovalActions({ entryId, onDone }: Props) {
       <button
         onClick={approve}
         disabled={loading !== null}
-        className="flex items-center gap-1 text-xs bg-emerald-600 text-white rounded px-3 py-1.5 hover:bg-emerald-700 disabled:opacity-50"
+        className="flex items-center gap-1 text-xs bg-emerald-600 text-white rounded-sm px-3 py-1.5 hover:bg-emerald-700 disabled:opacity-50"
       >
         <Check size={12} />
         {loading === 'approve' ? 'Saving...' : 'Approve'}
       </button>
       <button
         onClick={() => router.push(`/editor/${entryId}`)}
-        className="flex items-center gap-1 text-xs border border-gray-200 rounded px-3 py-1.5 hover:bg-gray-50"
+        className="flex items-center gap-1 text-xs border border-gray-200 rounded-sm px-3 py-1.5 hover:bg-gray-50"
       >
         <Pencil size={12} />
         Edit
       </button>
       <button
         onClick={() => setRejecting(true)}
-        className="flex items-center gap-1 text-xs border border-red-200 text-red-600 rounded px-3 py-1.5 hover:bg-red-50"
+        className="flex items-center gap-1 text-xs border border-red-200 text-red-600 rounded-sm px-3 py-1.5 hover:bg-red-50"
       >
         <X size={12} />
         Reject

@@ -79,7 +79,7 @@ export default function AnalyticsPage() {
           <select
             value={selectedPage}
             onChange={(e) => setSelectedPage(e.target.value)}
-            className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+            className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500 bg-white"
           >
             {pages.map((p) => <option key={p.id} value={p.id}>{p.page_name}</option>)}
           </select>
@@ -107,7 +107,7 @@ export default function AnalyticsPage() {
           { label: 'Reactions', value: totals.reactions.toLocaleString(), icon: Share2, color: 'text-red-600 bg-red-50' },
           { label: 'Link Clicks', value: totals.link_clicks.toLocaleString(), icon: MousePointer, color: 'text-emerald-600 bg-emerald-50' },
         ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <div key={label} className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center mb-2 ${color}`}>
               <Icon size={16} />
             </div>
@@ -121,13 +121,13 @@ export default function AnalyticsPage() {
       {loading ? (
         <div className="text-sm text-gray-400">Loading analytics...</div>
       ) : data.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center shadow-sm">
+        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center shadow-xs">
           <p className="text-gray-500 font-medium">No analytics data yet</p>
           <p className="text-sm text-gray-400 mt-1">Post content and click "Refresh from Meta" to pull insights.</p>
         </div>
       ) : (
         <>
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm mb-6">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs mb-6">
             <h2 className="font-semibold text-gray-900 text-sm mb-4">Reach & Impressions by Post</h2>
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={chartData} margin={{ left: 0, right: 0 }}>
@@ -141,7 +141,7 @@ export default function AnalyticsPage() {
             </ResponsiveContainer>
           </div>
 
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm mb-6">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs mb-6">
             <h2 className="font-semibold text-gray-900 text-sm mb-4">Link Clicks Over Time</h2>
             <ResponsiveContainer width="100%" height={200}>
               <LineChart data={chartData}>
@@ -155,7 +155,7 @@ export default function AnalyticsPage() {
           </div>
 
           {/* Table */}
-          <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+          <div className="bg-white border border-gray-200 rounded-xl shadow-xs overflow-hidden">
             <table className="w-full text-sm">
               <thead className="bg-gray-50 border-b border-gray-200">
                 <tr>

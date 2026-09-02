@@ -18,9 +18,9 @@ FB-COS-AI/
 
 | Layer | Tool |
 |-------|------|
-| AI | Claude API (`claude-sonnet-4-6`) |
-| Backend | Node.js 20 + Express + TypeScript |
-| Frontend | Next.js 14 (App Router) + Tailwind CSS |
+| AI | Claude API (`claude-opus-5`) |
+| Backend | Node.js 20+ · Express 5 · TypeScript 7 |
+| Frontend | Next.js 16 (App Router) · React 19 · Tailwind CSS 4 |
 | Database | Supabase (PostgreSQL) |
 | Automation | n8n (self-hosted Docker) |
 | Scheduling | Meta Graph API v19 |

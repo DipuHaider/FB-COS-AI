@@ -47,7 +47,7 @@ export default function CalendarPage() {
         <select
           value={selectedPage}
           onChange={(e) => setSelectedPage(e.target.value)}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500 bg-white"
         >
           {pages.map((p) => <option key={p.id} value={p.id}>{p.page_name}</option>)}
         </select>
@@ -55,11 +55,11 @@ export default function CalendarPage() {
 
       {/* Month nav */}
       <div className="flex items-center gap-4 mb-4">
-        <button onClick={() => setCurrentMonth(subMonths(currentMonth, 1))} className="p-1 rounded hover:bg-gray-100">
+        <button onClick={() => setCurrentMonth(subMonths(currentMonth, 1))} className="p-1 rounded-sm hover:bg-gray-100">
           <ChevronLeft size={18} />
         </button>
         <span className="font-semibold text-gray-900 w-36 text-center">{format(currentMonth, 'MMMM yyyy')}</span>
-        <button onClick={() => setCurrentMonth(addMonths(currentMonth, 1))} className="p-1 rounded hover:bg-gray-100">
+        <button onClick={() => setCurrentMonth(addMonths(currentMonth, 1))} className="p-1 rounded-sm hover:bg-gray-100">
           <ChevronRight size={18} />
         </button>
       </div>
@@ -67,12 +67,12 @@ export default function CalendarPage() {
       {/* Legend */}
       <div className="flex flex-wrap gap-2 mb-4">
         {Object.entries(CONTENT_TYPE_COLORS).map(([type, color]) => (
-          <span key={type} className={`text-xs px-2 py-0.5 rounded border ${color}`}>{type}</span>
+          <span key={type} className={`text-xs px-2 py-0.5 rounded-sm border ${color}`}>{type}</span>
         ))}
       </div>
 
       {/* Calendar grid */}
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs">
         {/* Day headers */}
         <div className="grid grid-cols-7 border-b border-gray-200">
           {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d) => (
@@ -103,7 +103,7 @@ export default function CalendarPage() {
                     <div
                       key={e.id}
                       onClick={() => router.push(`/editor/${e.id}`)}
-                      className={`text-xs px-1.5 py-0.5 rounded cursor-pointer truncate border ${CONTENT_TYPE_COLORS[e.content_type]} hover:opacity-80`}
+                      className={`text-xs px-1.5 py-0.5 rounded-sm cursor-pointer truncate border ${CONTENT_TYPE_COLORS[e.content_type]} hover:opacity-80`}
                       title={e.title || ''}
                     >
                       {e.title || e.hook?.slice(0, 30) || '—'}

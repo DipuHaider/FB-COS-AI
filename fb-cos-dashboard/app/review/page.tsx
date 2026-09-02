@@ -53,7 +53,7 @@ export default function ReviewPage() {
           <select
             value={selectedPage}
             onChange={(e) => setSelectedPage(e.target.value)}
-            className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+            className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500 bg-white"
           >
             {pages.map((p) => <option key={p.id} value={p.id}>{p.page_name}</option>)}
           </select>
@@ -73,7 +73,7 @@ export default function ReviewPage() {
       {loading ? (
         <div className="text-sm text-gray-400">Loading...</div>
       ) : entries.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center shadow-sm">
+        <div className="bg-white border border-gray-200 rounded-xl p-12 text-center shadow-xs">
           <CheckSquare size={40} className="text-gray-300 mx-auto mb-3" />
           <p className="text-gray-500 font-medium">Queue is empty</p>
           <p className="text-sm text-gray-400 mt-1">Generate a content plan from the Dashboard to get started.</p>

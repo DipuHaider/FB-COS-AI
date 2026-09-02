@@ -12,14 +12,14 @@ export default function ContentCard({ entry, actions, compact = false }: Props) 
   const statusColor = STATUS_COLORS[entry.status] ?? 'bg-gray-100 text-gray-600';
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs hover:shadow-md transition-shadow">
       {/* Header row */}
       <div className="flex items-start justify-between gap-2 mb-2">
         <div className="flex flex-wrap gap-1.5">
-          <span className={`text-xs font-medium px-2 py-0.5 rounded border ${typeColor}`}>
+          <span className={`text-xs font-medium px-2 py-0.5 rounded-sm border ${typeColor}`}>
             {entry.content_type}
           </span>
-          <span className={`text-xs font-medium px-2 py-0.5 rounded ${statusColor}`}>
+          <span className={`text-xs font-medium px-2 py-0.5 rounded-sm ${statusColor}`}>
             {entry.status}
           </span>
         </div>

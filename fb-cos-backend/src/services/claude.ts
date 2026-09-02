@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { Page, ContentCalendarEntry, NicheResearch, ContentPlanDay, ContentType } from '../types';
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-const MODEL = 'claude-sonnet-4-6';
+const MODEL = 'claude-opus-5';
 
 // Content type distribution: 40% Educational, 20% Emotional, 15% Entertainment,
 // 10% Authority, 10% Engagement, 5% Promotional (totals to 30 days)
@@ -50,10 +50,18 @@ function extractJson(text: string): string {
   return text.trim();
 }
 
+// Opus 5 runs adaptive thinking by default, so content[0] is normally a
+// thinking block — always pick the text block out rather than indexing.
+function textFrom(msg: Anthropic.Message): string {
+  const block = msg.content.find((b) => b.type === 'text');
+  return block ? block.text : '';
+}
+
 export async function generateNicheResearch(page: Page): Promise<NicheResearch> {
   const msg = await anthropic.messages.create({
     model: MODEL,
-    max_tokens: 2048,
+    max_tokens: 16000,
+    thinking: { type: 'adaptive' },
     messages: [
       {
         role: 'user',
@@ -84,7 +92,7 @@ Return this exact JSON structure (fill in real, specific values for this brand):
     ],
   });
 
-  const raw = msg.content[0].type === 'text' ? msg.content[0].text : '{}';
+  const raw = textFrom(msg) || '{}';
   return JSON.parse(extractJson(raw)) as NicheResearch;
 }
 
@@ -92,9 +100,10 @@ export async function generate30DayPlan(page: Page, startDate: string): Promise<
   const types = interleaveTypes(CONTENT_DISTRIBUTION);
   const typeAssignment = types.map((t, i) => `Day ${i + 1}: ${t}`).join('\n');
 
-  const msg = await anthropic.messages.create({
+  const msg = await anthropic.messages.stream({
     model: MODEL,
-    max_tokens: 8096,
+    max_tokens: 32000,
+    thinking: { type: 'adaptive' },
     messages: [
       {
         role: 'user',
@@ -129,16 +138,17 @@ For each of the 30 days return an object with these exact fields:
 Return a JSON array of exactly 30 such objects.`,
       },
     ],
-  });
+  }).finalMessage();
 
-  const raw = msg.content[0].type === 'text' ? msg.content[0].text : '[]';
+  const raw = textFrom(msg) || '[]';
   return JSON.parse(extractJson(raw)) as ContentPlanDay[];
 }
 
 export async function generateCaption(entry: ContentCalendarEntry, page: Page): Promise<string> {
   const msg = await anthropic.messages.create({
     model: MODEL,
-    max_tokens: 1024,
+    max_tokens: 16000,
+    thinking: { type: 'adaptive' },
     messages: [
       {
         role: 'user',
@@ -166,13 +176,14 @@ Rules:
     ],
   });
 
-  return msg.content[0].type === 'text' ? msg.content[0].text.trim() : '';
+  return textFrom(msg).trim();
 }
 
 export async function generateImagePrompt(entry: ContentCalendarEntry, page: Page): Promise<string> {
   const msg = await anthropic.messages.create({
     model: MODEL,
-    max_tokens: 512,
+    max_tokens: 16000,
+    thinking: { type: 'adaptive' },
     messages: [
       {
         role: 'user',
@@ -190,5 +201,5 @@ The prompt must naturally include: subject, lighting style, camera angle, color 
     ],
   });
 
-  return msg.content[0].type === 'text' ? msg.content[0].text.trim() : '';
+  return textFrom(msg).trim();
 }

@@ -129,21 +129,21 @@ export default function EditorPage() {
         <div className="flex-1">
           <h1 className="text-2xl font-bold text-gray-900">Post Editor</h1>
         </div>
-        <span className={`text-xs px-2 py-1 rounded border ${typeColor}`}>{entry.content_type}</span>
-        <span className={`text-xs px-2 py-1 rounded ${statusColor}`}>{entry.status}</span>
+        <span className={`text-xs px-2 py-1 rounded-sm border ${typeColor}`}>{entry.content_type}</span>
+        <span className={`text-xs px-2 py-1 rounded-sm ${statusColor}`}>{entry.status}</span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left: Main editing */}
         <div className="lg:col-span-2 space-y-4">
           {/* Title + Type */}
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-3">
             <div>
               <label className="text-xs font-medium text-gray-500 mb-1 block">Title</label>
               <input
                 value={entry.title || ''}
                 onChange={(e) => update('title', e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 placeholder="Post title"
               />
             </div>
@@ -153,7 +153,7 @@ export default function EditorPage() {
                 <select
                   value={entry.content_type}
                   onChange={(e) => update('content_type', e.target.value as ContentType)}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 >
                   {CONTENT_TYPES.map((t) => <option key={t}>{t}</option>)}
                 </select>
@@ -163,7 +163,7 @@ export default function EditorPage() {
                 <input
                   value={entry.emotional_trigger || ''}
                   onChange={(e) => update('emotional_trigger', e.target.value)}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                   placeholder="e.g. aspiration"
                 />
               </div>
@@ -171,20 +171,20 @@ export default function EditorPage() {
           </div>
 
           {/* Hook */}
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs">
             <label className="text-xs font-medium text-gray-500 mb-1 block">Hook <span className="text-gray-400">(opening line — max 125 chars)</span></label>
             <input
               value={entry.hook || ''}
               onChange={(e) => update('hook', e.target.value)}
               maxLength={125}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               placeholder="Attention-grabbing first line"
             />
             <p className="text-xs text-gray-400 mt-1">{(entry.hook?.length ?? 0)}/125 chars</p>
           </div>
 
           {/* Caption */}
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs">
             <div className="flex items-center justify-between mb-1">
               <label className="text-xs font-medium text-gray-500">Caption <span className="text-gray-400">(HOOK → PROBLEM → STORY → VALUE → CTA)</span></label>
               <button
@@ -200,30 +200,30 @@ export default function EditorPage() {
               value={entry.caption || ''}
               onChange={(e) => update('caption', e.target.value)}
               rows={10}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none font-mono"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500 resize-none font-mono"
               placeholder="Facebook caption..."
             />
             <p className="text-xs text-gray-400 mt-1">{entry.caption?.length ?? 0}/2200 chars</p>
           </div>
 
           {/* CTA */}
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs">
             <label className="text-xs font-medium text-gray-500 mb-1 block">Call to Action</label>
             <input
               value={entry.cta || ''}
               onChange={(e) => update('cta', e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               placeholder="e.g. Comment your favourite below!"
             />
           </div>
 
           {/* Hashtags */}
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs">
             <label className="text-xs font-medium text-gray-500 mb-1 block">Hashtags <span className="text-gray-400">(space-separated)</span></label>
             <input
               value={(entry.hashtags || []).join(' ')}
               onChange={(e) => update('hashtags', e.target.value.split(/\s+/).filter(Boolean))}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               placeholder="#fashion #clothing #style"
             />
           </div>
@@ -232,7 +232,7 @@ export default function EditorPage() {
         {/* Right: Scheduling + Image */}
         <div className="space-y-4">
           {/* Schedule */}
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-3">
             <h3 className="font-medium text-gray-900 text-sm">Schedule</h3>
             <div>
               <label className="text-xs font-medium text-gray-500 mb-1 block">Date</label>
@@ -240,7 +240,7 @@ export default function EditorPage() {
                 type="date"
                 value={entry.scheduled_date}
                 onChange={(e) => update('scheduled_date', e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -249,24 +249,24 @@ export default function EditorPage() {
                 type="time"
                 value={entry.posting_time}
                 onChange={(e) => update('posting_time', e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
 
           {/* Image */}
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-3">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-3">
             <h3 className="font-medium text-gray-900 text-sm">Image</h3>
             {entry.image_url && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={entry.image_url} alt="post" className="w-full rounded-lg object-cover aspect-[4/5]" />
+              <img src={entry.image_url} alt="post" className="w-full rounded-lg object-cover aspect-4/5" />
             )}
             <div>
               <label className="text-xs font-medium text-gray-500 mb-1 block">Image URL</label>
               <input
                 value={entry.image_url || ''}
                 onChange={(e) => update('image_url', e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 placeholder="https://..."
               />
             </div>
@@ -289,7 +289,7 @@ export default function EditorPage() {
                 value={entry.image_prompt || ''}
                 onChange={(e) => update('image_prompt', e.target.value)}
                 rows={4}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none font-mono"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500 resize-none font-mono"
                 placeholder="Midjourney/Ideogram prompt..."
               />
               <p className="text-xs text-gray-400 mt-1">Copy this prompt into Midjourney or Ideogram to generate the image.</p>
@@ -297,7 +297,7 @@ export default function EditorPage() {
           </div>
 
           {/* Actions */}
-          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm space-y-2">
+          <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs space-y-2">
             <button
               onClick={save}
               disabled={saving}

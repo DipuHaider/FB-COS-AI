@@ -71,7 +71,7 @@ export default function DashboardPage() {
         <select
           value={selectedPage}
           onChange={(e) => setSelectedPage(e.target.value)}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500 bg-white"
         >
           {pages.map((p) => <option key={p.id} value={p.id}>{p.page_name}</option>)}
         </select>
@@ -80,7 +80,7 @@ export default function DashboardPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
         {statCards.map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
+          <div key={label} className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs">
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center mb-2 ${color}`}>
               <Icon size={16} />
             </div>
@@ -93,7 +93,7 @@ export default function DashboardPage() {
       {/* Quick Actions */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         {/* Generate Plan */}
-        <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+        <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs">
           <h2 className="font-semibold text-gray-900 mb-1 flex items-center gap-2">
             <RefreshCw size={16} className="text-blue-500" /> Generate 30-Day Plan
           </h2>
@@ -105,7 +105,7 @@ export default function DashboardPage() {
                 type="date"
                 value={genDate}
                 onChange={(e) => setGenDate(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <button
@@ -124,7 +124,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Review Queue shortcut */}
-        <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+        <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs">
           <h2 className="font-semibold text-gray-900 mb-1 flex items-center gap-2">
             <CheckSquare size={16} className="text-emerald-500" /> Review Queue
           </h2>
@@ -151,11 +151,11 @@ export default function DashboardPage() {
               <div
                 key={e.id}
                 onClick={() => router.push(`/editor/${e.id}`)}
-                className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm cursor-pointer hover:border-blue-300 transition-colors"
+                className="bg-white border border-gray-200 rounded-xl p-4 shadow-xs cursor-pointer hover:border-blue-300 transition-colors"
               >
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-xs text-gray-400">{e.scheduled_date}</span>
-                  <span className="text-xs px-1.5 py-0.5 bg-gray-100 rounded text-gray-600">{e.content_type}</span>
+                  <span className="text-xs px-1.5 py-0.5 bg-gray-100 rounded-sm text-gray-600">{e.content_type}</span>
                 </div>
                 <p className="text-sm font-medium text-gray-800 line-clamp-1">{e.title || '(untitled)'}</p>
                 <p className="text-xs text-gray-500 line-clamp-2 mt-0.5">{e.hook}</p>

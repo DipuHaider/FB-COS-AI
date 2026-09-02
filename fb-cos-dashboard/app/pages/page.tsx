@@ -80,7 +80,7 @@ export default function PagesPage() {
 
       {/* Add Page Form */}
       {showForm && (
-        <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-sm mb-6">
+        <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-xs mb-6">
           <h2 className="font-semibold text-gray-900 mb-4">Add New Page</h2>
           <form onSubmit={submit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
@@ -98,7 +98,7 @@ export default function PagesPage() {
                   onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
                   placeholder={placeholder}
                   required={label.includes('*')}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             ))}
@@ -110,7 +110,7 @@ export default function PagesPage() {
                 placeholder="EAAxxxxxxxx... (long-lived system user token)"
                 required
                 type="password"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div className="md:col-span-2 flex gap-3">
@@ -136,7 +136,7 @@ export default function PagesPage() {
       {/* Pages list */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {pages.map((page) => (
-          <div key={page.id} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+          <div key={page.id} className="bg-white border border-gray-200 rounded-xl p-5 shadow-xs">
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center">
